@@ -25,7 +25,7 @@ export const EditorHeader = ({
       )}
     >
       <EditorButton variant="ghost" className="p-1 m-0">
-        <ArrowLeftIcon className="m-0" onClick={() => navigate({ to: ".." })} />
+        <ArrowLeftIcon className="m-0" onClick={() => navigate({ to: "/" })} />
       </EditorButton>
       <EditorButton variant="ghost" className="p-1 m-0" onClick={toggleSidebar}>
         <Icon name={isSidebarOpen ? "PanelRightClose" : "PanelRight"} />

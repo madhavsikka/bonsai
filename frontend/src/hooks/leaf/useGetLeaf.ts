@@ -1,30 +1,11 @@
-import { Leaf } from '@/types/leaf';
-import { invoke } from '@tauri-apps/api/core';
-import { useEffect, useState } from 'react';
+import { useQuery } from "@tanstack/react-query"
+import { LeavesService } from "@/client/sdk.gen"
 
-export const useGetLeaf = ({ id }: { id: string }) => {
-  const [leaf, setLeaf] = useState<Leaf>();
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | undefined>(undefined);
+export function useGetLeaf(id: string) {
+  return useQuery({
+    queryKey: ["leaf", id],
+    queryFn: () => LeavesService.readLeaf({ id }),
+    enabled: Boolean(id),
+  })
+}
 
-  useEffect(() => {
-    const fetchLeafs = async () => {
-      try {
-        setLoading(true);
-        const res = (await invoke('sql_read_entity', {
-          entityType: 'leaf',
-          id: id
-        })) as Leaf;
-        setLeaf(res);
-      } catch (e: any) {
-        setError(e);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (id) fetchLeafs();
-  }, [id]);
-
-  return { leaf, loading, error };
-};

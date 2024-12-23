@@ -35,6 +35,34 @@ export type ItemUpdate = {
   description?: string | null
 }
 
+export type LeafCreate = {
+  title: string
+  content: string
+  created_date?: string
+  modified_date?: string
+}
+
+export type LeafPublic = {
+  title: string
+  content: string
+  created_date?: string
+  modified_date?: string
+  id: string
+  created_by_id: string
+}
+
+export type LeafUpdate = {
+  title?: string | null
+  content?: string | null
+  created_date?: string
+  modified_date?: string
+}
+
+export type LeavesPublic = {
+  data: Array<LeafPublic>
+  count: number
+}
+
 export type Message = {
   message: string
 }
@@ -42,6 +70,13 @@ export type Message = {
 export type NewPassword = {
   token: string
   new_password: string
+}
+
+export type PrivateUserCreate = {
+  email: string
+  password: string
+  full_name: string
+  is_verified?: boolean
 }
 
 export type Token = {
@@ -132,6 +167,38 @@ export type ItemsDeleteItemData = {
 
 export type ItemsDeleteItemResponse = Message
 
+export type LeavesReadLeavesData = {
+  limit?: number
+  skip?: number
+}
+
+export type LeavesReadLeavesResponse = LeavesPublic
+
+export type LeavesCreateLeafData = {
+  requestBody: LeafCreate
+}
+
+export type LeavesCreateLeafResponse = LeafPublic
+
+export type LeavesReadLeafData = {
+  id: string
+}
+
+export type LeavesReadLeafResponse = LeafPublic
+
+export type LeavesUpdateLeafData = {
+  id: string
+  requestBody: LeafUpdate
+}
+
+export type LeavesUpdateLeafResponse = LeafPublic
+
+export type LeavesDeleteLeafData = {
+  id: string
+}
+
+export type LeavesDeleteLeafResponse = Message
+
 export type LoginLoginAccessTokenData = {
   formData: Body_login_login_access_token
 }
@@ -157,6 +224,12 @@ export type LoginRecoverPasswordHtmlContentData = {
 }
 
 export type LoginRecoverPasswordHtmlContentResponse = string
+
+export type PrivateCreateUserData = {
+  requestBody: PrivateUserCreate
+}
+
+export type PrivateCreateUserResponse = UserPublic
 
 export type UsersReadUsersData = {
   limit?: number

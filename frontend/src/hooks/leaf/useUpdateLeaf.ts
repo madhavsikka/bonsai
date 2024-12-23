@@ -1,24 +1,42 @@
-import { Leaf } from '@/types/leaf';
-import { useState, useCallback } from 'react';
-import { invoke } from '@tauri-apps/api/core';
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { LeavesService } from "@/client/sdk.gen"
+import { type LeafUpdate } from "@/client/types.gen"
+import useCustomToast from "../useCustomToast"
+import { handleError } from "@/utils"
+import { ApiError } from "@/client"
 
+/**
+ * Hook for updating existing leaves using the LeavesService.
+ * 
+ * @returns Object containing the updateLeaf mutation function and related states
+ */
 export const useUpdateLeaf = () => {
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  const [error, setError] = useState<Error | undefined>(undefined);
+  const queryClient = useQueryClient()
+  const showToast = useCustomToast()
 
-  const updateLeaf = useCallback(async (updatedLeaf: Partial<Leaf>) => {
-    try {
-      setIsSubmitting(true);
-      await invoke('sql_update_entity', {
-        entityType: 'leaf',
-        entity: updatedLeaf,
-      });
-    } catch (e: any) {
-      setError(e);
-    } finally {
-      setIsSubmitting(false);
-    }
-  }, []);
+  const mutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: LeafUpdate }) =>
+      LeavesService.updateLeaf({ id, requestBody: data }),
 
-  return { updateLeaf, isSubmitting, error };
-};
+    onSuccess: () => {
+      showToast("Success!", "Leaf updated successfully.", "success")
+    },
+
+    onError: (err: ApiError) => {
+      handleError(err, showToast)
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["leaves"] })
+      queryClient.invalidateQueries({ queryKey: ["leaf"] })
+    },
+  })
+
+  return {
+    updateLeaf: mutation.mutate,
+    isSubmitting: mutation.isPending,
+    error: mutation.error,
+    reset: mutation.reset,
+    data: mutation.data,
+  }
+}

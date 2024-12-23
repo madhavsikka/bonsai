@@ -1,11 +1,11 @@
-import { UIButton } from '@/components/ui/button';
+import { UIButton } from "@/components/ui/button";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 
 import {
   Table,
@@ -14,9 +14,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
+} from "@/components/ui/table";
 
-import { MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal } from "lucide-react";
 
 import {
   Card,
@@ -25,50 +25,35 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
+} from "@/components/ui/card";
 
-import { CreateLeafDialog } from './CreateLeafDialog';
-import { Leaf } from '@/types/leaf';
-import { LeafAvatar } from '../avatar/LeafAvatar';
+import { CreateLeafDialog } from "./CreateLeafDialog";
+import { LeafAvatar } from "../avatar/LeafAvatar";
 import { useNavigate } from "@tanstack/react-router";
-import { useDeleteLeaf } from '@/hooks/leaf/useDeleteLeaf';
-import { useCallback } from 'react';
+import { useDeleteLeaf } from "@/hooks/leaf/useDeleteLeaf";
+import { LeafPublic } from "@/client";
 
 const dateOptions = {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
+  day: "numeric",
+  month: "short",
+  year: "numeric",
 } as const;
 
 export const formatTimestamp = (timestamp: string) => {
   const date = new Date(timestamp);
-  const formattedDate = date.toLocaleString('en-US', dateOptions);
+  const formattedDate = date.toLocaleString("en-US", dateOptions);
   const formattedDateWithSuffix = formattedDate.replace(
     /(\d+)(st|nd|rd|th)/,
-    '$1<sup>$2</sup>'
+    "$1<sup>$2</sup>"
   );
 
   return formattedDateWithSuffix;
 };
 
-export const LeafDataTable = ({
-  leafs,
-  onRefreshLeaves,
-}: {
-  leafs: Leaf[];
-  onRefreshLeaves: () => void;
-}) => {
+export const LeafDataTable = ({ leafs }: { leafs: LeafPublic[] }) => {
   const navigate = useNavigate();
 
   const { deleteLeaf } = useDeleteLeaf();
-
-  const handleDeleteLeaf = useCallback(
-    async (id: string) => {
-      await deleteLeaf(id);
-      onRefreshLeaves();
-    },
-    [deleteLeaf, onRefreshLeaves]
-  );
 
   return (
     <Card className="w-full overflow-y-auto flex flex-col">
@@ -115,18 +100,32 @@ export const LeafDataTable = ({
                   <TableRow key={leaf.id}>
                     <TableCell
                       className="hidden sm:table-cell cursor-pointer"
-                      onClick={() => navigate({ to: `/leafs/${leaf.id}` })}
+                      onClick={() =>
+                        navigate({
+                          to: "/leaf/$id",
+                          params: { id: leaf.id },
+                        })
+                      }
                     >
                       <LeafAvatar />
                     </TableCell>
                     <TableCell
                       className="font-medium hover:underline cursor-pointer"
-                      onClick={() => navigate({ to: `/leafs/${leaf.id}` })}
+                      onClick={() =>
+                        navigate({
+                          to: "/leaf/$id",
+                          params: { id: leaf.id },
+                        })
+                      }
                     >
-                      {leaf.name}
+                      {leaf.title}
                     </TableCell>
-                    <TableCell>{formatTimestamp(leaf.createdAt)}</TableCell>
-                    <TableCell>{formatTimestamp(leaf.modifiedAt)}</TableCell>
+                    <TableCell>
+                      {formatTimestamp(leaf.created_date ?? "")}
+                    </TableCell>
+                    <TableCell>
+                      {formatTimestamp(leaf.modified_date ?? "")}
+                    </TableCell>
                     <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -141,7 +140,7 @@ export const LeafDataTable = ({
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem
-                            onClick={() => handleDeleteLeaf(leaf.id)}
+                            onClick={() => deleteLeaf(leaf.id)}
                             className="cursor-pointer"
                           >
                             Delete
@@ -156,8 +155,8 @@ export const LeafDataTable = ({
           </CardContent>
           <CardFooter>
             <div className="text-xs text-muted-foreground">
-              Showing <strong>{(leafs ?? []).length}</strong>{' '}
-              {leafs?.length === 1 ? 'leaf' : 'leaves'}
+              Showing <strong>{(leafs ?? []).length}</strong>{" "}
+              {leafs?.length === 1 ? "leaf" : "leaves"}
             </div>
           </CardFooter>
         </>

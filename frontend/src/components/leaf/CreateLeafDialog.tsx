@@ -1,5 +1,5 @@
-import { UIButton } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { UIButton } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -8,29 +8,36 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
-import { useCallback, useState } from 'react';
-import { useCreateLeaf } from '@/hooks/leaf/useCreateLeaf';
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { useCallback, useState } from "react";
+import { useCreateLeaf } from "@/hooks/leaf/useCreateLeaf";
 import { useNavigate } from "@tanstack/react-router";
-import { PlusCircledIcon } from '@radix-ui/react-icons';
+import { PlusCircledIcon } from "@radix-ui/react-icons";
 
 export const CreateLeafDialog = () => {
   const { createLeaf } = useCreateLeaf();
   const navigate = useNavigate();
 
-  const [leafName, setLeafName] = useState('');
+  const [leafName, setLeafName] = useState("");
 
   const handleCreateLeaf = useCallback(async () => {
-    const leafId = await createLeaf({ name: leafName, content: '' });
-    if (leafId) {
-      navigate({ to: `/leafs/${leafId}` });
-    }
+    createLeaf(
+      { title: leafName, content: "" },
+      {
+        onSuccess: (data) => {
+          navigate({
+            to: "/leaf/$id",
+            params: { id: data.id },
+          });
+        },
+      }
+    );
   }, [leafName, navigate, createLeaf]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Enter') {
+      if (e.key === "Enter") {
         e.preventDefault();
         handleCreateLeaf();
       }

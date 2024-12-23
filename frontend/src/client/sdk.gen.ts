@@ -14,6 +14,16 @@ import type {
   ItemsUpdateItemResponse,
   ItemsDeleteItemData,
   ItemsDeleteItemResponse,
+  LeavesReadLeavesData,
+  LeavesReadLeavesResponse,
+  LeavesCreateLeafData,
+  LeavesCreateLeafResponse,
+  LeavesReadLeafData,
+  LeavesReadLeafResponse,
+  LeavesUpdateLeafData,
+  LeavesUpdateLeafResponse,
+  LeavesDeleteLeafData,
+  LeavesDeleteLeafResponse,
   LoginLoginAccessTokenData,
   LoginLoginAccessTokenResponse,
   LoginTestTokenResponse,
@@ -23,6 +33,8 @@ import type {
   LoginResetPasswordResponse,
   LoginRecoverPasswordHtmlContentData,
   LoginRecoverPasswordHtmlContentResponse,
+  PrivateCreateUserData,
+  PrivateCreateUserResponse,
   UsersReadUsersData,
   UsersReadUsersResponse,
   UsersCreateUserData,
@@ -167,6 +179,127 @@ export class ItemsService {
   }
 }
 
+export class LeavesService {
+  /**
+   * Read Leaves
+   * Retrieve leaves.
+   * @param data The data for the request.
+   * @param data.skip
+   * @param data.limit
+   * @returns LeavesPublic Successful Response
+   * @throws ApiError
+   */
+  public static readLeaves(
+    data: LeavesReadLeavesData = {},
+  ): CancelablePromise<LeavesReadLeavesResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/v1/leaves/",
+      query: {
+        skip: data.skip,
+        limit: data.limit,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Create Leaf
+   * Create new leaf.
+   * @param data The data for the request.
+   * @param data.requestBody
+   * @returns LeafPublic Successful Response
+   * @throws ApiError
+   */
+  public static createLeaf(
+    data: LeavesCreateLeafData,
+  ): CancelablePromise<LeavesCreateLeafResponse> {
+    return __request(OpenAPI, {
+      method: "POST",
+      url: "/api/v1/leaves/",
+      body: data.requestBody,
+      mediaType: "application/json",
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Read Leaf
+   * Get leaf by ID.
+   * @param data The data for the request.
+   * @param data.id
+   * @returns LeafPublic Successful Response
+   * @throws ApiError
+   */
+  public static readLeaf(
+    data: LeavesReadLeafData,
+  ): CancelablePromise<LeavesReadLeafResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/v1/leaves/{id}",
+      path: {
+        id: data.id,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Update Leaf
+   * Update a leaf.
+   * @param data The data for the request.
+   * @param data.id
+   * @param data.requestBody
+   * @returns LeafPublic Successful Response
+   * @throws ApiError
+   */
+  public static updateLeaf(
+    data: LeavesUpdateLeafData,
+  ): CancelablePromise<LeavesUpdateLeafResponse> {
+    return __request(OpenAPI, {
+      method: "PUT",
+      url: "/api/v1/leaves/{id}",
+      path: {
+        id: data.id,
+      },
+      body: data.requestBody,
+      mediaType: "application/json",
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Delete Leaf
+   * Delete a leaf.
+   * @param data The data for the request.
+   * @param data.id
+   * @returns Message Successful Response
+   * @throws ApiError
+   */
+  public static deleteLeaf(
+    data: LeavesDeleteLeafData,
+  ): CancelablePromise<LeavesDeleteLeafResponse> {
+    return __request(OpenAPI, {
+      method: "DELETE",
+      url: "/api/v1/leaves/{id}",
+      path: {
+        id: data.id,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+}
+
 export class LoginService {
   /**
    * Login Access Token
@@ -265,6 +398,30 @@ export class LoginService {
       path: {
         email: data.email,
       },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+}
+
+export class PrivateService {
+  /**
+   * Create User
+   * Create a new user.
+   * @param data The data for the request.
+   * @param data.requestBody
+   * @returns UserPublic Successful Response
+   * @throws ApiError
+   */
+  public static createUser(
+    data: PrivateCreateUserData,
+  ): CancelablePromise<PrivateCreateUserResponse> {
+    return __request(OpenAPI, {
+      method: "POST",
+      url: "/api/v1/private/users/",
+      body: data.requestBody,
+      mediaType: "application/json",
       errors: {
         422: "Validation Error",
       },

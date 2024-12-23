@@ -2,7 +2,7 @@ import uuid
 
 from pydantic import EmailStr
 from sqlmodel import Field, Relationship, SQLModel
-
+from datetime import datetime
 
 # Shared properties
 class UserBase(SQLModel):
@@ -44,6 +44,7 @@ class User(UserBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     hashed_password: str
     items: list["Item"] = Relationship(back_populates="owner", cascade_delete=True)
+    leaves: list["Leaf"] = Relationship(back_populates="created_by", cascade_delete=True)
 
 
 # Properties to return via API, id is always required
@@ -112,3 +113,34 @@ class TokenPayload(SQLModel):
 class NewPassword(SQLModel):
     token: str
     new_password: str = Field(min_length=8, max_length=40)
+
+class LeafBase(SQLModel):
+    title: str = Field(min_length=1, max_length=255)
+    content: str = Field()
+    created_date: datetime = Field(default_factory=datetime.utcnow)
+    modified_date: datetime = Field(default_factory=datetime.utcnow)
+
+
+class LeafCreate(LeafBase):
+    pass
+
+class LeafUpdate(LeafBase):
+    title: str | None = Field(default=None, min_length=1, max_length=255)  # type: ignore
+    content: str | None = Field(default=None)
+    modified_date: datetime = Field(default_factory=datetime.utcnow)
+
+
+class Leaf(LeafBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    created_by_id: uuid.UUID = Field(foreign_key="user.id", nullable=False)
+    created_by: User = Relationship(back_populates="leaves")
+
+
+class LeafPublic(LeafBase):
+    id: uuid.UUID
+    created_by_id: uuid.UUID
+
+
+class LeavesPublic(SQLModel):
+    data: list[LeafPublic]
+    count: int
