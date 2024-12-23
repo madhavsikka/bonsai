@@ -11,6 +11,7 @@ services:
       timeout: 10s
     volumes:
       - app-db-data:/var/lib/postgresql/data/pgdata
+      - ./backend/scripts/db:/docker-entrypoint-initdb.d
     env_file:
       - .env
     environment:
@@ -162,8 +163,40 @@ services:
 
       # Enable redirection for HTTP and HTTPS
       - traefik.http.routers.${STACK_NAME?Variable not set}-frontend-http.middlewares=https-redirect
+
+  langflow:
+    image: langflowai/langflow:latest
+    restart: always
+    ports:
+      - "7860:7860"
+    networks:
+      - traefik-public
+      - default
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    environment:
+      - LANGFLOW_DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/langflow_db
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - langflow-data:/app/langflow
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-public
+      - traefik.constraint-label=traefik-public
+      - traefik.http.services.${STACK_NAME?Variable not set}-langflow.loadbalancer.server.port=7860
+      - traefik.http.routers.${STACK_NAME?Variable not set}-langflow-http.rule=Host(`langflow.${DOMAIN?Variable not set}`)
+      - traefik.http.routers.${STACK_NAME?Variable not set}-langflow-http.entrypoints=http
+      - traefik.http.routers.${STACK_NAME?Variable not set}-langflow-http.middlewares=https-redirect
+      - traefik.http.routers.${STACK_NAME?Variable not set}-langflow-https.rule=Host(`langflow.${DOMAIN?Variable not set}`)
+      - traefik.http.routers.${STACK_NAME?Variable not set}-langflow-https.entrypoints=https
+      - traefik.http.routers.${STACK_NAME?Variable not set}-langflow-https.tls=true
+      - traefik.http.routers.${STACK_NAME?Variable not set}-langflow-https.tls.certresolver=le
+
 volumes:
   app-db-data:
+  langflow-data:
 
 networks:
   traefik-public:
