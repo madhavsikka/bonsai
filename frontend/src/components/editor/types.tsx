@@ -1,10 +1,8 @@
 import { Editor } from '@tiptap/core';
-import * as Y from 'yjs';
 
 export interface TiptapProps {
   aiToken?: string;
   hasCollab?: boolean;
-  ydoc?: Y.Doc;
   initialContent?: string;
   onEditorUpdate?: (editor: Editor) => void;
   isEditable?: boolean;

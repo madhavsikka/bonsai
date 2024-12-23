@@ -34,7 +34,7 @@ export const Sidebar = () => {
                   ? "bg-muted text-primary"
                   : "hover:bg-muted-100"
               }`}
-              onClick={() => navigate({ to: "/sages" })}
+              // onClick={() => navigate({ to: "/sages" })}
             >
               <Rainbow className="h-4 w-4" />
               Sages

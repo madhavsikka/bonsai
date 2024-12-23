@@ -10,10 +10,10 @@ import {
   MenubarSubTrigger,
   MenubarTrigger,
 } from '@/components/ui/menubar';
-import { useNavigate } from "@tanstack/react-router";
+// import { useNavigate } from "@tanstack/react-router";
 
 export function Menu() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   return (
     <Menubar className="rounded-none border-b border-none px-2 lg:px-4">
@@ -22,7 +22,9 @@ export function Menu() {
         <MenubarContent>
           <MenubarItem>About bonsai</MenubarItem>
           <MenubarSeparator />
-          <MenubarItem onClick={() => navigate({ to: "/preferences" })}>
+          <MenubarItem
+            // onClick={() => navigate({ to: "/preferences" })}
+          >
             Preferences<MenubarShortcut>⌘,</MenubarShortcut>
           </MenubarItem>
         </MenubarContent>

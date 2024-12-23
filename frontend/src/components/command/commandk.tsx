@@ -1,5 +1,5 @@
-import * as React from 'react';
-import { GearIcon } from '@radix-ui/react-icons';
+import * as React from "react";
+import { GearIcon } from "@radix-ui/react-icons";
 
 import {
   CommandDialog,
@@ -8,34 +8,34 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/components/ui/command';
-import { useNavigate } from '@tanstack/react-router';
-import { useSearchLeaf } from '@/hooks/leaf/useSearchLeaf';
+} from "@/components/ui/command";
+import { useNavigate } from "@tanstack/react-router";
+import { useSearchLeaf } from "@/hooks/leaf/useSearchLeaf";
 
 export const CommandK = () => {
   const [open, setOpen] = React.useState(false);
   const navigate = useNavigate();
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = React.useState("");
   const { leaves: searchedLeaves } = useSearchLeaf({ query });
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((open) => !open);
       }
     };
-    document.addEventListener('keydown', down);
-    return () => document.removeEventListener('keydown', down);
+    document.addEventListener("keydown", down);
+    return () => document.removeEventListener("keydown", down);
   }, []);
 
   return (
     <>
       <p className="text-md text-foreground">
-        Press{' '}
+        Press{" "}
         <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg px-1.5 font-mono text-[10px] font-medium text-foreground opacity-100">
           <span className="text-xs">⌘</span>K
-        </kbd>{' '}
+        </kbd>{" "}
         to search
       </p>
       <CommandDialog open={open} onOpenChange={setOpen}>
@@ -54,7 +54,10 @@ export const CommandK = () => {
                     forceMount
                     key={leaf.id}
                     onSelect={() => {
-                      navigate({ to: `/leafs/${leaf.id}` });
+                      navigate({
+                        to: "/leaf/$id",
+                        params: { id: leaf.id },
+                      });
                     }}
                     className="cursor-pointer"
                   >
@@ -67,7 +70,7 @@ export const CommandK = () => {
           <CommandGroup heading="Settings">
             <CommandItem
               onSelect={() => {
-                navigate({ to: '/preferences' });
+                navigate({ to: "/" });
               }}
               className="cursor-pointer"
             >

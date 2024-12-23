@@ -1,7 +1,4 @@
-import {
-  createFileRoute,
-  redirect,
-} from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { type SubmitHandler, useForm } from "react-hook-form";
 
 import type { Body_login_login_access_token as AccessToken } from "../client";
@@ -27,7 +24,7 @@ function Login() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = useForm<AccessToken>({
     mode: "onBlur",
     criteriaMode: "all",

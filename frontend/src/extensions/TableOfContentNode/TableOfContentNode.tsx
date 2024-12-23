@@ -43,6 +43,7 @@ export const TableOfContentNode = Node.create({
   },
 
   addNodeView() {
+    // @ts-ignore
     return ReactNodeViewRenderer(TableOfNodeContent);
   },
 

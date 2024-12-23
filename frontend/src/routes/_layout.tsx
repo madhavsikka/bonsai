@@ -1,9 +1,8 @@
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
 import { Sidebar } from "@/components/sidebar/Sidebar";
-import UserMenu from "@/components/Common/UserMenu";
-import useAuth, { isLoggedIn } from "@/hooks/useAuth";
 import { Spinner } from "@/components/ui/Spinner";
+import useAuth, { isLoggedIn } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/_layout")({
   component: Layout,

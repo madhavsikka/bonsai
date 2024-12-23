@@ -1,6 +1,6 @@
-import { CommandK } from '@/components/command/commandk';
-import { Sidebar } from '@/components/sidebar/Sidebar';
-import { UIButton } from '@/components/ui/button';
+import { CommandK } from "@/components/command/commandk";
+import { Sidebar } from "@/components/sidebar/Sidebar";
+import { UIButton } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -8,7 +8,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
+} from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -17,18 +17,18 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { useCallback, useEffect, useState } from 'react';
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useConfig } from '@/providers/ConfigProvider';
+import { useConfig } from "@/providers/ConfigProvider";
 
 export const PreferencesPage = () => {
   const navigate = useNavigate();
   const { config, setConfig } = useConfig();
-  const [openaiApiKey, setOpenaiApiKey] = useState('');
-  const [theme, setTheme] = useState('');
+  const [openaiApiKey, setOpenaiApiKey] = useState("");
+  const [theme, setTheme] = useState("");
 
   useEffect(() => {
     if (config) {
@@ -106,7 +106,10 @@ export const PreferencesPage = () => {
                 </CardContent>
                 <CardFooter className="flex justify-between">
                   <UIButton onClick={handleSaveClick}>Save</UIButton>
-                  <UIButton variant="outline" onClick={() => navigate(-1)}>
+                  <UIButton
+                    variant="outline"
+                    onClick={() => navigate({ to: ".." })}
+                  >
                     Cancel
                   </UIButton>
                 </CardFooter>
