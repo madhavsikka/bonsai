@@ -165,7 +165,7 @@ services:
       - traefik.http.routers.${STACK_NAME?Variable not set}-frontend-http.middlewares=https-redirect
 
   langflow:
-    image: langflowai/langflow:latest
+    image: langflow:bonsai
     restart: always
     ports:
       - "7860:7860"

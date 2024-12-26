@@ -46,7 +46,7 @@ const collectTextBlocks = (doc: JSONContent): string[] => {
   return blocks;
 };
 
-const collectReflectBlocks = (doc: JSONContent): WorkerAIBlock[] => {
+export const collectReflectBlocks = (doc: JSONContent): WorkerAIBlock[] => {
   const blocks: WorkerAIBlock[] = [];
 
   if (doc.attrs?.blockId && doc.type === 'paragraph') {

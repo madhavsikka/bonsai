@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { LeavesService } from "@/client/sdk.gen"
-import { type LeafUpdate } from "@/client/types.gen"
+import { BlockList, type LeafUpdate } from "@/client/types.gen"
 import useCustomToast from "../useCustomToast"
 import { handleError } from "@/utils"
 import { ApiError } from "@/client"
@@ -15,8 +15,8 @@ export const useUpdateLeaf = () => {
   const showToast = useCustomToast()
 
   const mutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: LeafUpdate }) =>
-      LeavesService.updateLeaf({ id, requestBody: data }),
+    mutationFn: ({ id, data, blocks }: { id: string; data: LeafUpdate; blocks: BlockList }) =>
+      LeavesService.updateLeaf({ id, requestBody: { leaf_in: data, blocks } }),
 
     onSuccess: () => {
       showToast("Success!", "Leaf updated successfully.", "success")

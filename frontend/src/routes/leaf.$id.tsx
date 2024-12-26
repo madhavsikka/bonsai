@@ -4,6 +4,7 @@ import { useUpdateLeaf } from "@/hooks/leaf/useUpdateLeaf";
 import { Editor } from "@tiptap/core";
 import { useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { collectReflectBlocks } from "@/lib/utils/editor";
 
 export const Route = createFileRoute("/leaf/$id")({
   component: LeafPage,
@@ -16,7 +17,16 @@ function LeafPage() {
 
   const editorUpdateHandler = useCallback(
     (editor: Editor) => {
-      updateLeaf({ id: id ?? "", data: { content: editor.getHTML() } });
+      updateLeaf({
+        id: id ?? "",
+        data: { content: editor.getHTML() },
+        blocks: {
+          blocks: collectReflectBlocks(editor.getJSON()).map((block) => ({
+            block_id: block.blockId,
+            content: block.text,
+          })),
+        },
+      });
     },
     [id, updateLeaf]
   );

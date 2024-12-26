@@ -45,6 +45,7 @@ class User(UserBase, table=True):
     hashed_password: str
     items: list["Item"] = Relationship(back_populates="owner", cascade_delete=True)
     leaves: list["Leaf"] = Relationship(back_populates="created_by", cascade_delete=True)
+    comments: list["Comment"] = Relationship(back_populates="created_by", cascade_delete=True)
 
 
 # Properties to return via API, id is always required
@@ -134,6 +135,7 @@ class Leaf(LeafBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     created_by_id: uuid.UUID = Field(foreign_key="user.id", nullable=False)
     created_by: User = Relationship(back_populates="leaves")
+    comments: list["Comment"] = Relationship(back_populates="leaf", cascade_delete=True)
 
 
 class LeafPublic(LeafBase):
@@ -143,4 +145,40 @@ class LeafPublic(LeafBase):
 
 class LeavesPublic(SQLModel):
     data: list[LeafPublic]
+    count: int
+
+
+class CommentBase(SQLModel):
+    content: str = Field(max_length=1000)
+    block_id: str = Field()
+    created_date: datetime = Field(default_factory=datetime.utcnow)
+    modified_date: datetime = Field(default_factory=datetime.utcnow)
+
+
+class CommentCreate(CommentBase):
+    leaf_id: uuid.UUID = Field(foreign_key="leaf.id", nullable=False)
+
+
+class CommentUpdate(CommentBase):
+    content: str | None = Field(default=None, max_length=1000)  # type: ignore
+    modified_date: datetime = Field(default_factory=datetime.utcnow)
+    leaf_id: uuid.UUID = Field(foreign_key="leaf.id", nullable=False)
+
+
+class Comment(CommentBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    leaf_id: uuid.UUID = Field(foreign_key="leaf.id", nullable=False, ondelete="CASCADE")
+    created_by_id: uuid.UUID = Field(foreign_key="user.id", nullable=False)
+    leaf: "Leaf" = Relationship(back_populates="comments")
+    created_by: User = Relationship(back_populates="comments")
+
+
+class CommentPublic(CommentBase):
+    id: uuid.UUID
+    leaf_id: uuid.UUID
+    created_by_id: uuid.UUID
+
+
+class CommentsPublic(SQLModel):
+    data: list[CommentPublic]
     count: int

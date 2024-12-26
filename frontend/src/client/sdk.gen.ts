@@ -4,6 +4,16 @@ import type { CancelablePromise } from "./core/CancelablePromise"
 import { OpenAPI } from "./core/OpenAPI"
 import { request as __request } from "./core/request"
 import type {
+  CommentsReadCommentsData,
+  CommentsReadCommentsResponse,
+  CommentsCreateCommentData,
+  CommentsCreateCommentResponse,
+  CommentsReadCommentData,
+  CommentsReadCommentResponse,
+  CommentsUpdateCommentData,
+  CommentsUpdateCommentResponse,
+  CommentsDeleteCommentData,
+  CommentsDeleteCommentResponse,
   ItemsReadItemsData,
   ItemsReadItemsResponse,
   ItemsCreateItemData,
@@ -57,6 +67,130 @@ import type {
   UtilsTestEmailResponse,
   UtilsHealthCheckResponse,
 } from "./types.gen"
+
+export class CommentsService {
+  /**
+   * Read Comments
+   * Retrieve comments.
+   * Optional filtering by leaf_id.
+   * @param data The data for the request.
+   * @param data.skip
+   * @param data.limit
+   * @param data.leafId
+   * @returns CommentsPublic Successful Response
+   * @throws ApiError
+   */
+  public static readComments(
+    data: CommentsReadCommentsData = {},
+  ): CancelablePromise<CommentsReadCommentsResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/v1/comments/",
+      query: {
+        skip: data.skip,
+        limit: data.limit,
+        leaf_id: data.leafId,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Create Comment
+   * Create new comment.
+   * @param data The data for the request.
+   * @param data.requestBody
+   * @returns CommentPublic Successful Response
+   * @throws ApiError
+   */
+  public static createComment(
+    data: CommentsCreateCommentData,
+  ): CancelablePromise<CommentsCreateCommentResponse> {
+    return __request(OpenAPI, {
+      method: "POST",
+      url: "/api/v1/comments/",
+      body: data.requestBody,
+      mediaType: "application/json",
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Read Comment
+   * Get comment by ID.
+   * @param data The data for the request.
+   * @param data.id
+   * @returns CommentPublic Successful Response
+   * @throws ApiError
+   */
+  public static readComment(
+    data: CommentsReadCommentData,
+  ): CancelablePromise<CommentsReadCommentResponse> {
+    return __request(OpenAPI, {
+      method: "GET",
+      url: "/api/v1/comments/{id}",
+      path: {
+        id: data.id,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Update Comment
+   * Update a comment.
+   * @param data The data for the request.
+   * @param data.id
+   * @param data.requestBody
+   * @returns CommentPublic Successful Response
+   * @throws ApiError
+   */
+  public static updateComment(
+    data: CommentsUpdateCommentData,
+  ): CancelablePromise<CommentsUpdateCommentResponse> {
+    return __request(OpenAPI, {
+      method: "PUT",
+      url: "/api/v1/comments/{id}",
+      path: {
+        id: data.id,
+      },
+      body: data.requestBody,
+      mediaType: "application/json",
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+
+  /**
+   * Delete Comment
+   * Delete a comment.
+   * @param data The data for the request.
+   * @param data.id
+   * @returns Message Successful Response
+   * @throws ApiError
+   */
+  public static deleteComment(
+    data: CommentsDeleteCommentData,
+  ): CancelablePromise<CommentsDeleteCommentResponse> {
+    return __request(OpenAPI, {
+      method: "DELETE",
+      url: "/api/v1/comments/{id}",
+      path: {
+        id: data.id,
+      },
+      errors: {
+        422: "Validation Error",
+      },
+    })
+  }
+}
 
 export class ItemsService {
   /**
