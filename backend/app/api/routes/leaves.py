@@ -104,7 +104,6 @@ def update_leaf(
         run_all_flows,
         blocks=blocks,
         leaf_id=leaf.id,
-        current_user={"id": str(current_user.id), "is_superuser": current_user.is_superuser, "full_name": current_user.full_name},
         x_api_key=flow_auth_token,
     )
     return leaf

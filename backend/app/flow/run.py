@@ -10,7 +10,7 @@ from app.models import CommentCreate
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-def run_all_flows(base_url: str = "http://langflow:7860", x_api_key: str = "", blocks: BlockList = None, leaf_id: uuid.UUID = None, current_user: Dict = None) -> None:
+def run_all_flows(base_url: str = "http://langflow:7860", x_api_key: str = "", blocks: BlockList = None, leaf_id: uuid.UUID = None) -> None:
     """
     Fetches all flows and executes them sequentially.
     
@@ -89,7 +89,7 @@ def run_all_flows(base_url: str = "http://langflow:7860", x_api_key: str = "", b
                             leaf_id=leaf_id
                         )
                         session = next(get_db())
-                        created_comment = create_comment_db(session, current_user['id'], comment)
+                        created_comment = create_comment_db(session, flow_id, comment)
                         logger.info(f"Created comment: {created_comment}")
 
                 except requests.RequestException as e:
