@@ -79,6 +79,7 @@ services:
   backend:
     image: '${DOCKER_IMAGE_BACKEND?Variable not set}:${TAG-latest}'
     restart: always
+    platform: linux/amd64
     networks:
       - traefik-public
       - default
@@ -137,6 +138,7 @@ services:
 
   frontend:
     image: '${DOCKER_IMAGE_FRONTEND?Variable not set}:${TAG-latest}'
+    platform: linux/amd64
     restart: always
     networks:
       - traefik-public
